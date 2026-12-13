@@ -62,7 +62,7 @@ const rpc=(f,b)=>api('rpc/'+f,{method:'POST',body:JSON.stringify({p:PIN,...b})})
 let S=null,A=[],ALL=[],hidden=[];try{hidden=JSON.parse(localStorage.getItem('drp_hidden')||'[]')}catch(e){}
 let revSet=[];
 const saveL=()=>{try{localStorage.setItem('drp_hidden',JSON.stringify(hidden));localStorage.setItem('drp_rev',JSON.stringify(revSet))}catch(e){}};
-function score(r){let p=0;ALL.forEach(a=>{if(a.roll===r&&revSet.includes(a.q)&&a.choice===M[a.q][3])p+=2});return p}
+function score(r){let p=0;ALL.forEach(a=>{if(a.roll===r&&revSet.includes(a.q)&&(M[a.q][3]<0||a.choice===M[a.q][3]))p+=2});return p}
 function render(){if(!S)return;const i=S.q,m=M[i];$('qno').textContent='প্রশ্ন '+bn(i+1)+' / '+bn(M.length);$('topic').textContent=m[0];
 $('qt').textContent=m[1];$('qt').classList.toggle('blur',!S.shown);
 const by={};A.forEach(a=>by[a.roll]=a.choice);const cnt=[0,0,0,0];A.forEach(a=>cnt[a.choice]++);
@@ -72,7 +72,7 @@ const o=$('opts');o.innerHTML='';m[2].forEach((t,j)=>{const d=document.createEle
 $('ex').textContent=S.revealed?m[4]:'';
 $('showQ').disabled=S.shown;$('rev').disabled=!S.shown||S.revealed;
 const c=$('cls');c.innerHTML='';pres.forEach(([r,nm])=>{const mine=by[r];const d=document.createElement('div');
-d.className='sc'+(mine==null?'':(S.revealed?(mine===m[3]?' ok':' no'):' done'));
+d.className='sc'+(mine==null?'':(S.revealed?((m[3]<0||mine===m[3])?' ok':' no'):' done'));
 const n=document.createElement('div');n.className='nm';n.textContent=nm;n.title='দুইবার চাপলে কার্ড লুকাবে (অনুপস্থিত)';n.ondblclick=()=>{hidden.push(r);saveL();window._k='';render()};
 const rl=document.createElement('div');rl.className='rl';rl.textContent=r;const pt=document.createElement('span');pt.className='pt';pt.textContent=bn(score(r));rl.appendChild(pt);
 const an=document.createElement('div');an.className='ans';an.textContent=mine==null?'':(S.revealed?K[mine]:'✓ দিয়েছেন');
