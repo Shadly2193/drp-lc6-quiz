@@ -60,7 +60,7 @@ const $=id=>document.getElementById(id);
 const PIN=(location.hash.match(/pin=([a-z0-9]+)/)||[])[1]||'';
 const rpc=(f,b)=>api('rpc/'+f,{method:'POST',body:JSON.stringify({p:PIN,...b})});
 let S=null,A=[],ALL=[],hidden=[];try{hidden=JSON.parse(localStorage.getItem('drp_hidden')||'[]')}catch(e){}
-let revSet=[];try{revSet=JSON.parse(localStorage.getItem('drp_rev')||'[]')}catch(e){}
+let revSet=[];
 const saveL=()=>{try{localStorage.setItem('drp_hidden',JSON.stringify(hidden));localStorage.setItem('drp_rev',JSON.stringify(revSet))}catch(e){}};
 function score(r){let p=0;ALL.forEach(a=>{if(a.roll===r&&revSet.includes(a.q)&&a.choice===M[a.q][3])p+=2});return p}
 function render(){if(!S)return;const i=S.q,m=M[i];$('qno').textContent='প্রশ্ন '+bn(i+1)+' / '+bn(M.length);$('topic').textContent=m[0];
@@ -81,11 +81,11 @@ if(S.shown&&!S.revealed){const row=document.createElement('div');row.className='
 c.appendChild(d)});
 if(hidden.length){const b=document.createElement('button');b.textContent='লুকানো কার্ড ফেরত ('+bn(hidden.length)+')';b.onclick=()=>{hidden=[];saveL();render()};c.appendChild(b)}}
 function lb(){const l=$('vLb');l.innerHTML='';R.filter(r=>!hidden.includes(r[0])).map(([r,n])=>[n,score(r)]).sort((a,b)=>b[1]-a[1]).forEach(([n,p],k)=>{const d=document.createElement('div');d.className='lr';const a=document.createElement('span');a.className='r';a.textContent=bn(k+1);const b=document.createElement('span');b.textContent=n;const s=document.createElement('span');s.className='p';s.textContent=bn(p);d.append(a,b,s);l.appendChild(d)})}
-async function tick(){try{S=await getState();ALL=await getAns();A=ALL.filter(a=>a.q===S.q);if(S.revealed&&!revSet.includes(S.q)){revSet.push(S.q);saveL()}$('err').textContent='';const k=JSON.stringify([S,ALL,hidden]);if(k!==window._k){window._k=k;render()}if(!$('vLb').hidden)lb()}catch(e){$('err').textContent='সংযোগে সমস্যা: '+e.message}}
+async function tick(){try{S=await getState();ALL=await getAns();A=ALL.filter(a=>a.q===S.q);revSet=(await api('done?select=q')).map(x=>x.q);$('err').textContent='';const k=JSON.stringify([S,ALL,hidden,revSet]);if(k!==window._k){window._k=k;render()}if(!$('vLb').hidden)lb()}catch(e){$('err').textContent='সংযোগে সমস্যা: '+e.message}}
 const go=(q,sh,rv)=>rpc('host_set',{nq:q,nshown:sh,nrev:rv}).then(tick).catch(e=>$('err').textContent=e.message);
 $('showQ').onclick=()=>go(S.q,true,false);$('rev').onclick=()=>go(S.q,true,true);
-$('next').onclick=()=>{if(S.q<M.length-1){const n=S.q+1;go(n,revSet.includes(n),revSet.includes(n))}};
-$('prev').onclick=()=>{if(S.q>0){const n=S.q-1;go(n,revSet.includes(n),revSet.includes(n))}};
+$('next').onclick=()=>{if(S.q<M.length-1){const n=S.q+1;go(n,false,false)}};
+$('prev').onclick=()=>{if(S.q>0){const n=S.q-1;go(n,false,false)}};
 $('reset').onclick=()=>{if($('reset').dataset.c){revSet=[];saveL();rpc('host_reset',{}).then(tick);$('reset').textContent='সব মুছে নতুন খেলা';delete $('reset').dataset.c}else{$('reset').dataset.c=1;$('reset').textContent='নিশ্চিত? আবার চাপবেন'}};
 $('tPlay').onclick=()=>{$('vPlay').hidden=false;$('vLb').hidden=true;$('tPlay').classList.add('on');$('tLb').classList.remove('on')};
 $('tLb').onclick=()=>{$('vPlay').hidden=true;$('vLb').hidden=false;$('tLb').classList.add('on');$('tPlay').classList.remove('on');lb()};
