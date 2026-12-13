@@ -1,4 +1,4 @@
-<!doctype html><html lang="bn"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>DRP আইটেম · হোস্ট</title><link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@500;600;700&family=Poppins:wght@600;800&display=swap" rel="stylesheet"><style>
+<!doctype html><html lang="bn" translate="no"><head><meta charset="utf-8"><meta name="google" content="notranslate"><meta name="robots" content="noindex"><meta name="viewport" content="width=device-width,initial-scale=1"><title>DRP আইটেম · হোস্ট</title><link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@500;600;700&family=Poppins:wght@600;800&display=swap" rel="stylesheet"><style>
 :root{--bg:#0b0b0b;--ink:#fff;--mut:#9b9b9b;--or:#FF6A00;--card:#161616;--line:#2c2c2c;--ok:#1fbf6a;--no:#e5484d}
 *{box-sizing:border-box}html,body{margin:0;background:var(--bg);color:var(--ink);font-family:'Hind Siliguri','Poppins',system-ui,sans-serif}
 body{background:radial-gradient(1100px 520px at 50% -10%,rgba(255,106,0,.2),transparent 60%),var(--bg);min-height:100vh}
@@ -73,7 +73,7 @@ $('ex').textContent=S.revealed?m[4]:'';
 $('showQ').disabled=S.shown;$('rev').disabled=!S.shown||S.revealed;
 const c=$('cls');c.innerHTML='';pres.forEach(([r,nm])=>{const mine=by[r];const d=document.createElement('div');
 d.className='sc'+(mine==null?'':(S.revealed?(mine===m[3]?' ok':' no'):' done'));
-const n=document.createElement('div');n.className='nm';n.textContent=nm;n.title='দুইবার চাপলে কার্ড লুকাবে (অনুপস্থিত)';n.ondblclick=()=>{hidden.push(r);saveL();render()};
+const n=document.createElement('div');n.className='nm';n.textContent=nm;n.title='দুইবার চাপলে কার্ড লুকাবে (অনুপস্থিত)';n.ondblclick=()=>{hidden.push(r);saveL();window._k='';render()};
 const rl=document.createElement('div');rl.className='rl';rl.textContent=r;const pt=document.createElement('span');pt.className='pt';pt.textContent=bn(score(r));rl.appendChild(pt);
 const an=document.createElement('div');an.className='ans';an.textContent=mine==null?'':(S.revealed?K[mine]:'✓ দিয়েছেন');
 d.append(n,rl,an);
@@ -81,7 +81,7 @@ if(S.shown&&!S.revealed){const row=document.createElement('div');row.className='
 c.appendChild(d)});
 if(hidden.length){const b=document.createElement('button');b.textContent='লুকানো কার্ড ফেরত ('+bn(hidden.length)+')';b.onclick=()=>{hidden=[];saveL();render()};c.appendChild(b)}}
 function lb(){const l=$('vLb');l.innerHTML='';R.filter(r=>!hidden.includes(r[0])).map(([r,n])=>[n,score(r)]).sort((a,b)=>b[1]-a[1]).forEach(([n,p],k)=>{const d=document.createElement('div');d.className='lr';const a=document.createElement('span');a.className='r';a.textContent=bn(k+1);const b=document.createElement('span');b.textContent=n;const s=document.createElement('span');s.className='p';s.textContent=bn(p);d.append(a,b,s);l.appendChild(d)})}
-async function tick(){try{S=await getState();ALL=await getAns();A=ALL.filter(a=>a.q===S.q);if(S.revealed&&!revSet.includes(S.q)){revSet.push(S.q);saveL()}$('err').textContent='';render();if(!$('vLb').hidden)lb()}catch(e){$('err').textContent='সংযোগে সমস্যা: '+e.message}}
+async function tick(){try{S=await getState();ALL=await getAns();A=ALL.filter(a=>a.q===S.q);if(S.revealed&&!revSet.includes(S.q)){revSet.push(S.q);saveL()}$('err').textContent='';const k=JSON.stringify([S,ALL,hidden]);if(k!==window._k){window._k=k;render()}if(!$('vLb').hidden)lb()}catch(e){$('err').textContent='সংযোগে সমস্যা: '+e.message}}
 const go=(q,sh,rv)=>rpc('host_set',{nq:q,nshown:sh,nrev:rv}).then(tick).catch(e=>$('err').textContent=e.message);
 $('showQ').onclick=()=>go(S.q,true,false);$('rev').onclick=()=>go(S.q,true,true);
 $('next').onclick=()=>{if(S.q<M.length-1){const n=S.q+1;go(n,revSet.includes(n),revSet.includes(n))}};
@@ -89,6 +89,6 @@ $('prev').onclick=()=>{if(S.q>0){const n=S.q-1;go(n,revSet.includes(n),revSet.in
 $('reset').onclick=()=>{if($('reset').dataset.c){revSet=[];saveL();rpc('host_reset',{}).then(tick);$('reset').textContent='সব মুছে নতুন খেলা';delete $('reset').dataset.c}else{$('reset').dataset.c=1;$('reset').textContent='নিশ্চিত? আবার চাপবেন'}};
 $('tPlay').onclick=()=>{$('vPlay').hidden=false;$('vLb').hidden=true;$('tPlay').classList.add('on');$('tLb').classList.remove('on')};
 $('tLb').onclick=()=>{$('vPlay').hidden=true;$('vLb').hidden=false;$('tLb').classList.add('on');$('tPlay').classList.remove('on');lb()};
-if(!PIN)$('err').textContent='হোস্ট লিংকে পিন নেই।';
-setInterval(tick,1200);tick();
+document.body.style.visibility='hidden';
+api('rpc/check_pin',{method:'POST',body:JSON.stringify({p:PIN})}).then(ok=>{if(ok!==true){location.replace('/');return}document.body.style.visibility='';setInterval(tick,1200);tick()}).catch(()=>location.replace('/'));
 </script></body></html>
