@@ -1,0 +1,94 @@
+<!doctype html><html lang="bn"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>DRP আইটেম · হোস্ট</title><link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@500;600;700&family=Poppins:wght@600;800&display=swap" rel="stylesheet"><style>
+:root{--bg:#0b0b0b;--ink:#fff;--mut:#9b9b9b;--or:#FF6A00;--card:#161616;--line:#2c2c2c;--ok:#1fbf6a;--no:#e5484d}
+*{box-sizing:border-box}html,body{margin:0;background:var(--bg);color:var(--ink);font-family:'Hind Siliguri','Poppins',system-ui,sans-serif}
+body{background:radial-gradient(1100px 520px at 50% -10%,rgba(255,106,0,.2),transparent 60%),var(--bg);min-height:100vh}
+[hidden]{display:none!important}
+.w{max-width:1240px;margin:0 auto;padding:14px max(3vw,14px) 30px}
+.brand{font-family:'Poppins';font-weight:800;font-size:12px;letter-spacing:.08em;color:var(--or);text-transform:uppercase}
+h1{margin:2px 0 0;font-size:clamp(20px,2.6vw,30px)}h1 span{color:var(--or)}
+button{font-family:inherit;font-size:16px;font-weight:700;border-radius:12px;border:2px solid var(--line);background:var(--card);color:var(--ink);padding:9px 14px;cursor:pointer}
+button.o{background:var(--or);border-color:var(--or)}button:disabled{opacity:.4;cursor:default}
+.qbox{border:2px solid var(--or);border-radius:20px;background:linear-gradient(180deg,#1a1006,#0e0e0e);padding:16px 20px;font-size:clamp(20px,2.6vw,34px);font-weight:700;line-height:1.35;text-align:center}
+.blur{filter:blur(14px);user-select:none;pointer-events:none}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+.op{display:flex;align-items:center;gap:12px;border:2px solid #3a3a3a;border-radius:999px;background:#121212;padding:10px 16px;font-size:clamp(16px,1.8vw,22px);font-weight:600;min-width:0;text-align:left;width:100%;color:#fff}
+.op .k{flex:none;width:36px;height:36px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:#222;color:var(--or);font-weight:800}
+.op .n{margin-left:auto;flex:none;font-family:'Poppins';font-size:14px;color:var(--mut)}
+.op.sel{border-color:var(--or);background:#2a1405}.op.sel .k{background:var(--or);color:#fff}
+.op.ok{border-color:var(--ok);background:#0d2b1b}.op.ok .k{background:var(--ok);color:#fff}
+.op.bad{border-color:var(--no);background:#2b0f10}
+.ex{min-height:28px;margin:10px 0 4px;color:#ffd2b0;font-size:clamp(15px,1.6vw,20px);text-align:center}
+.st{color:var(--mut);text-align:center;margin:8px 0}
+@media(max-width:720px){.opts{grid-template-columns:1fr}}
+
+.hd{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between}
+.tabs{display:flex;gap:8px;flex-wrap:wrap}.tabs .on{background:var(--or);border-color:var(--or)}
+.qhead{display:flex;gap:10px;align-items:center;margin:10px 0 8px;color:var(--mut);flex-wrap:wrap}
+.chip{border:1px solid var(--or);color:var(--or);border-radius:999px;padding:2px 12px;font-weight:700}
+.ctl{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:6px 0 12px}
+.cls{display:grid;grid-template-columns:repeat(auto-fill,minmax(172px,1fr));gap:8px}
+.sc{border:2px solid var(--line);border-radius:14px;background:var(--card);padding:8px 10px;min-width:0}
+.sc.done{border-color:var(--or)}.sc.ok{border-color:var(--ok);background:#0d2b1b}.sc.no{border-color:var(--no);background:#2b0f10}
+.sc .nm{font-size:15px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sc .rl{font-family:Poppins;font-size:12px;color:var(--mut)}.sc .pt{float:right;color:var(--or)}
+.sc .row{display:flex;gap:5px;margin-top:6px}.sc .row span{flex:1;text-align:center;border:1px solid #333;border-radius:8px;padding:3px 0;cursor:pointer;font-weight:700;color:#888;font-size:14px}
+.sc .ans{margin-top:6px;font-weight:800;font-size:18px;text-align:center;min-height:26px}
+.lr{display:flex;gap:12px;padding:10px 14px;border-bottom:1px solid var(--line);font-size:20px;max-width:760px;margin:0 auto}.lr .r{color:var(--or);width:40px;font-family:Poppins}.lr .p{margin-left:auto;font-weight:800;font-family:Poppins}
+</style></head><body><div class="w">
+<div class="hd"><div><div class="brand">Digital Residency Program · হোস্ট</div><h1>লাইভ ক্লাস ৬ · <span>আইটেম</span></h1></div>
+<div class="tabs"><button id="tPlay" class="on">খেলা</button><button id="tLb">স্কোরবোর্ড</button></div></div>
+<div id="vPlay">
+<div class="qhead"><span class="chip" id="qno"></span><span id="topic"></span><span id="cnt"></span></div>
+<div class="qbox" id="qt"></div><div class="opts" id="opts"></div><div class="ex" id="ex"></div>
+<div class="ctl"><button id="prev">← আগের</button><button class="o" id="showQ">প্রশ্ন দেখাও</button><button class="o" id="rev">সঠিক উত্তর দেখাও</button><button id="next">পরের প্রশ্ন →</button></div>
+<div class="cls" id="cls"></div>
+<div class="ctl" style="margin-top:20px"><button id="reset">সব মুছে নতুন খেলা</button></div>
+</div>
+<div id="vLb" hidden></div>
+<div class="st" id="err"></div>
+</div>
+<script src="data.js"></script><script>
+const CFG={url:"https://czaqhlcidnwkztqprqce.supabase.co",key:"sb_publishable_igh1t-IWzsvmBNIixzKU8A_EEe0PEkk"};
+const M=D.M,R=D.R,K=['ক','খ','গ','ঘ'];
+const bn=n=>String(n).replace(/\d/g,x=>'০১২৩৪৫৬৭৮৯'[x]);
+const H={apikey:CFG.key,'Content-Type':'application/json'};
+async function api(path,opt={}){const r=await fetch(CFG.url+'/rest/v1/'+path,{...opt,headers:{...H,...(opt.headers||{})}});if(!r.ok)throw new Error(await r.text());const t=await r.text();return t?JSON.parse(t):null}
+const getState=async()=>(await api('state?id=eq.1&select=*'))[0];
+const getAns=q=>api('answers?select=roll,choice'+(q==null?'':'&q=eq.'+q));
+const $=id=>document.getElementById(id);
+
+const PIN=(location.hash.match(/pin=([a-z0-9]+)/)||[])[1]||'';
+const rpc=(f,b)=>api('rpc/'+f,{method:'POST',body:JSON.stringify({p:PIN,...b})});
+let S=null,A=[],ALL=[],hidden=[];try{hidden=JSON.parse(localStorage.getItem('drp_hidden')||'[]')}catch(e){}
+let revSet=[];try{revSet=JSON.parse(localStorage.getItem('drp_rev')||'[]')}catch(e){}
+const saveL=()=>{try{localStorage.setItem('drp_hidden',JSON.stringify(hidden));localStorage.setItem('drp_rev',JSON.stringify(revSet))}catch(e){}};
+function score(r){let p=0;ALL.forEach(a=>{if(a.roll===r&&revSet.includes(a.q)&&a.choice===M[a.q][3])p+=2});return p}
+function render(){if(!S)return;const i=S.q,m=M[i];$('qno').textContent='প্রশ্ন '+bn(i+1)+' / '+bn(M.length);$('topic').textContent=m[0];
+$('qt').textContent=m[1];$('qt').classList.toggle('blur',!S.shown);
+const by={};A.forEach(a=>by[a.roll]=a.choice);const cnt=[0,0,0,0];A.forEach(a=>cnt[a.choice]++);
+const pres=R.filter(r=>!hidden.includes(r[0]));
+$('cnt').textContent='উত্তর দিয়েছেন '+bn(A.length)+' / '+bn(pres.length)+' জন';
+const o=$('opts');o.innerHTML='';m[2].forEach((t,j)=>{const d=document.createElement('div');d.className='op'+(S.revealed&&j===m[3]?' ok':'');if(!S.shown)d.classList.add('blur');d.innerHTML='<span class="k"></span><span class="v"></span><span class="n"></span>';d.querySelector('.k').textContent=K[j];d.querySelector('.v').textContent=t;d.querySelector('.n').textContent=S.revealed&&cnt[j]?bn(cnt[j])+' জন':'';o.appendChild(d)});
+$('ex').textContent=S.revealed?m[4]:'';
+$('showQ').disabled=S.shown;$('rev').disabled=!S.shown||S.revealed;
+const c=$('cls');c.innerHTML='';pres.forEach(([r,nm])=>{const mine=by[r];const d=document.createElement('div');
+d.className='sc'+(mine==null?'':(S.revealed?(mine===m[3]?' ok':' no'):' done'));
+const n=document.createElement('div');n.className='nm';n.textContent=nm;n.title='দুইবার চাপলে কার্ড লুকাবে (অনুপস্থিত)';n.ondblclick=()=>{hidden.push(r);saveL();render()};
+const rl=document.createElement('div');rl.className='rl';rl.textContent=r;const pt=document.createElement('span');pt.className='pt';pt.textContent=bn(score(r));rl.appendChild(pt);
+const an=document.createElement('div');an.className='ans';an.textContent=mine==null?'':(S.revealed?K[mine]:'✓ দিয়েছেন');
+d.append(n,rl,an);
+if(S.shown&&!S.revealed){const row=document.createElement('div');row.className='row';K.forEach((k,j)=>{const s=document.createElement('span');s.textContent=k;s.onclick=()=>rpc('host_answer',{nq:i,r,c:j}).then(tick).catch(e=>$('err').textContent=e.message);row.appendChild(s)});d.appendChild(row)}
+c.appendChild(d)});
+if(hidden.length){const b=document.createElement('button');b.textContent='লুকানো কার্ড ফেরত ('+bn(hidden.length)+')';b.onclick=()=>{hidden=[];saveL();render()};c.appendChild(b)}}
+function lb(){const l=$('vLb');l.innerHTML='';R.filter(r=>!hidden.includes(r[0])).map(([r,n])=>[n,score(r)]).sort((a,b)=>b[1]-a[1]).forEach(([n,p],k)=>{const d=document.createElement('div');d.className='lr';const a=document.createElement('span');a.className='r';a.textContent=bn(k+1);const b=document.createElement('span');b.textContent=n;const s=document.createElement('span');s.className='p';s.textContent=bn(p);d.append(a,b,s);l.appendChild(d)})}
+async function tick(){try{S=await getState();ALL=await getAns();A=ALL.filter(a=>a.q===S.q);if(S.revealed&&!revSet.includes(S.q)){revSet.push(S.q);saveL()}$('err').textContent='';render();if(!$('vLb').hidden)lb()}catch(e){$('err').textContent='সংযোগে সমস্যা: '+e.message}}
+const go=(q,sh,rv)=>rpc('host_set',{nq:q,nshown:sh,nrev:rv}).then(tick).catch(e=>$('err').textContent=e.message);
+$('showQ').onclick=()=>go(S.q,true,false);$('rev').onclick=()=>go(S.q,true,true);
+$('next').onclick=()=>{if(S.q<M.length-1){const n=S.q+1;go(n,revSet.includes(n),revSet.includes(n))}};
+$('prev').onclick=()=>{if(S.q>0){const n=S.q-1;go(n,revSet.includes(n),revSet.includes(n))}};
+$('reset').onclick=()=>{if($('reset').dataset.c){revSet=[];saveL();rpc('host_reset',{}).then(tick);$('reset').textContent='সব মুছে নতুন খেলা';delete $('reset').dataset.c}else{$('reset').dataset.c=1;$('reset').textContent='নিশ্চিত? আবার চাপবেন'}};
+$('tPlay').onclick=()=>{$('vPlay').hidden=false;$('vLb').hidden=true;$('tPlay').classList.add('on');$('tLb').classList.remove('on')};
+$('tLb').onclick=()=>{$('vPlay').hidden=true;$('vLb').hidden=false;$('tLb').classList.add('on');$('tPlay').classList.remove('on');lb()};
+if(!PIN)$('err').textContent='হোস্ট লিংকে পিন নেই।';
+setInterval(tick,1200);tick();
+</script></body></html>
