@@ -54,7 +54,7 @@ const bn=n=>String(n).replace(/\d/g,x=>'০১২৩৪৫৬৭৮৯'[x]);
 const H={apikey:CFG.key,'Content-Type':'application/json'};
 async function api(path,opt={}){const r=await fetch(CFG.url+'/rest/v1/'+path,{...opt,headers:{...H,...(opt.headers||{})}});if(!r.ok)throw new Error(await r.text());const t=await r.text();return t?JSON.parse(t):null}
 const getState=async()=>(await api('state?id=eq.1&select=*'))[0];
-const getAns=q=>api('answers?select=roll,choice'+(q==null?'':'&q=eq.'+q));
+const getAns=q=>api('answers?select=q,roll,choice'+(q==null?'':'&q=eq.'+q));
 const $=id=>document.getElementById(id);
 
 const PIN=(location.hash.match(/pin=([a-z0-9]+)/)||[])[1]||'';
