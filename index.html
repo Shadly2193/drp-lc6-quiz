@@ -48,9 +48,9 @@ const $=id=>document.getElementById(id);
 
 let me=null;try{me=localStorage.getItem('drp_roll')}catch(e){}
 let S=null,mine=null,busy=false;
-function names(){const n=$('names');n.innerHTML='';R.forEach(([r,nm])=>{const b=document.createElement('button');const x=document.createElement('b');x.textContent=r;b.append(x,nm);b.onclick=()=>{me=r;try{localStorage.setItem('drp_roll',r)}catch(e){}show()};n.appendChild(b)})}
+function names(){const n=$('names');n.innerHTML='';R.forEach(([r,nm])=>{const b=document.createElement('button');const x=document.createElement('b');x.textContent=r;b.append(x,nm);b.onclick=()=>{me=r;window._k='';mine=null;S=null;$('qt').textContent='';$('opts').innerHTML='';$('res').textContent='';$('ex').textContent='';$('msg').textContent='';try{localStorage.setItem('drp_roll',r)}catch(e){}show()};n.appendChild(b)})}
 function show(){$('pick').hidden=!!me;$('play').hidden=!me;if(me){$('who').textContent='আপনি: '+R.find(x=>x[0]===me)[1]+' ('+me+')';tick()}}
-$('change').onclick=()=>{me=null;try{localStorage.removeItem('drp_roll')}catch(e){}show()};
+$('change').onclick=()=>{me=null;window._k='';mine=null;S=null;try{localStorage.removeItem('drp_roll')}catch(e){}show()};
 function render(){if(!S)return;const m=M[S.q];$('qno').textContent='প্রশ্ন '+bn(S.q+1)+' / '+bn(M.length);
 $('qt').textContent=S.shown?m[1]:'প্রশ্ন আসছে… অপেক্ষা করবেন';$('qt').classList.toggle('blur',false);
 const o=$('opts');o.innerHTML='';if(S.shown)m[2].forEach((t,j)=>{const b=document.createElement('button');b.className='op'+(mine===j?' sel':'')+(S.revealed&&j===m[3]?' ok':'')+(S.revealed&&mine===j&&j!==m[3]?' bad':'');b.innerHTML='<span class="k"></span><span class="v"></span>';b.querySelector('.k').textContent=K[j];b.querySelector('.v').textContent=t;b.disabled=S.revealed;b.onclick=()=>pick(j);o.appendChild(b)});
