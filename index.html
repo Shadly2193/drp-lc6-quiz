@@ -1,0 +1,62 @@
+<!doctype html><html lang="bn"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>DRP আইটেম</title><link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@500;600;700&family=Poppins:wght@600;800&display=swap" rel="stylesheet"><style>
+:root{--bg:#0b0b0b;--ink:#fff;--mut:#9b9b9b;--or:#FF6A00;--card:#161616;--line:#2c2c2c;--ok:#1fbf6a;--no:#e5484d}
+*{box-sizing:border-box}html,body{margin:0;background:var(--bg);color:var(--ink);font-family:'Hind Siliguri','Poppins',system-ui,sans-serif}
+body{background:radial-gradient(1100px 520px at 50% -10%,rgba(255,106,0,.2),transparent 60%),var(--bg);min-height:100vh}
+[hidden]{display:none!important}
+.w{max-width:1240px;margin:0 auto;padding:14px max(3vw,14px) 30px}
+.brand{font-family:'Poppins';font-weight:800;font-size:12px;letter-spacing:.08em;color:var(--or);text-transform:uppercase}
+h1{margin:2px 0 0;font-size:clamp(20px,2.6vw,30px)}h1 span{color:var(--or)}
+button{font-family:inherit;font-size:16px;font-weight:700;border-radius:12px;border:2px solid var(--line);background:var(--card);color:var(--ink);padding:9px 14px;cursor:pointer}
+button.o{background:var(--or);border-color:var(--or)}button:disabled{opacity:.4;cursor:default}
+.qbox{border:2px solid var(--or);border-radius:20px;background:linear-gradient(180deg,#1a1006,#0e0e0e);padding:16px 20px;font-size:clamp(20px,2.6vw,34px);font-weight:700;line-height:1.35;text-align:center}
+.blur{filter:blur(14px);user-select:none;pointer-events:none}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+.op{display:flex;align-items:center;gap:12px;border:2px solid #3a3a3a;border-radius:999px;background:#121212;padding:10px 16px;font-size:clamp(16px,1.8vw,22px);font-weight:600;min-width:0;text-align:left;width:100%;color:#fff}
+.op .k{flex:none;width:36px;height:36px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:#222;color:var(--or);font-weight:800}
+.op .n{margin-left:auto;flex:none;font-family:'Poppins';font-size:14px;color:var(--mut)}
+.op.sel{border-color:var(--or);background:#2a1405}.op.sel .k{background:var(--or);color:#fff}
+.op.ok{border-color:var(--ok);background:#0d2b1b}.op.ok .k{background:var(--ok);color:#fff}
+.op.bad{border-color:var(--no);background:#2b0f10}
+.ex{min-height:28px;margin:10px 0 4px;color:#ffd2b0;font-size:clamp(15px,1.6vw,20px);text-align:center}
+.st{color:var(--mut);text-align:center;margin:8px 0}
+@media(max-width:720px){.opts{grid-template-columns:1fr}}
+
+.names{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:8px;margin-top:12px}
+.names button{text-align:left}.names b{color:var(--or);font-family:Poppins;margin-right:8px}
+.me{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin:6px 0 12px}
+.res{text-align:center;font-size:22px;font-weight:700;margin:10px 0}
+</style></head><body><div class="w">
+<div class="brand">Digital Residency Program</div><h1>লাইভ ক্লাস ৬ · <span>আইটেম</span></h1>
+<div id="pick"><p class="st" style="text-align:left">নিজের নামে চাপবেন। শুধু নিজের নামই বাছবেন।</p><div class="names" id="names"></div></div>
+<div id="play" hidden>
+<div class="me"><span id="who"></span><button id="change">নাম বদলাব</button></div>
+<div class="st" id="qno"></div>
+<div class="qbox" id="qt"></div>
+<div class="opts" id="opts"></div>
+<div class="res" id="res"></div><div class="ex" id="ex"></div>
+<div class="st" id="msg"></div>
+</div></div>
+<script src="data.js"></script><script>
+const CFG={url:"https://czaqhlcidnwkztqprqce.supabase.co",key:"sb_publishable_igh1t-IWzsvmBNIixzKU8A_EEe0PEkk"};
+const M=D.M,R=D.R,K=['ক','খ','গ','ঘ'];
+const bn=n=>String(n).replace(/\d/g,x=>'০১২৩৪৫৬৭৮৯'[x]);
+const H={apikey:CFG.key,'Content-Type':'application/json'};
+async function api(path,opt={}){const r=await fetch(CFG.url+'/rest/v1/'+path,{...opt,headers:{...H,...(opt.headers||{})}});if(!r.ok)throw new Error(await r.text());const t=await r.text();return t?JSON.parse(t):null}
+const getState=async()=>(await api('state?id=eq.1&select=*'))[0];
+const getAns=q=>api('answers?select=roll,choice'+(q==null?'':'&q=eq.'+q));
+const $=id=>document.getElementById(id);
+
+let me=null;try{me=localStorage.getItem('drp_roll')}catch(e){}
+let S=null,mine=null,busy=false;
+function names(){const n=$('names');n.innerHTML='';R.forEach(([r,nm])=>{const b=document.createElement('button');const x=document.createElement('b');x.textContent=r;b.append(x,nm);b.onclick=()=>{me=r;try{localStorage.setItem('drp_roll',r)}catch(e){}show()};n.appendChild(b)})}
+function show(){$('pick').hidden=!!me;$('play').hidden=!me;if(me){$('who').textContent='আপনি: '+R.find(x=>x[0]===me)[1]+' ('+me+')';tick()}}
+$('change').onclick=()=>{me=null;try{localStorage.removeItem('drp_roll')}catch(e){}show()};
+function render(){if(!S)return;const m=M[S.q];$('qno').textContent='প্রশ্ন '+bn(S.q+1)+' / '+bn(M.length);
+$('qt').textContent=S.shown?m[1]:'প্রশ্ন আসছে… অপেক্ষা করবেন';$('qt').classList.toggle('blur',false);
+const o=$('opts');o.innerHTML='';if(S.shown)m[2].forEach((t,j)=>{const b=document.createElement('button');b.className='op'+(mine===j?' sel':'')+(S.revealed&&j===m[3]?' ok':'')+(S.revealed&&mine===j&&j!==m[3]?' bad':'');b.innerHTML='<span class="k"></span><span class="v"></span>';b.querySelector('.k').textContent=K[j];b.querySelector('.v').textContent=t;b.disabled=S.revealed;b.onclick=()=>pick(j);o.appendChild(b)});
+$('res').textContent=S.revealed?(mine==null?'এই প্রশ্নে উত্তর দেননি':(mine===m[3]?'সঠিক! +২':'ভুল হয়েছে')):'';$('res').style.color=S.revealed&&mine===m[3]?'var(--ok)':'var(--no)';
+$('ex').textContent=S.revealed?m[4]:'';$('msg').textContent=S.shown&&!S.revealed?(mine==null?'একটা অপশনে চাপবেন। উত্তর দেখানোর আগ পর্যন্ত বদলাতে পারবেন।':'আপনার উত্তর জমা হয়েছে: '+K[mine]):(S.revealed?'পরের প্রশ্নের জন্য অপেক্ষা করবেন।':'')}
+async function pick(j){if(busy||!S||S.revealed||!S.shown)return;busy=true;const q=S.q;try{await api('answers?on_conflict=q,roll',{method:'POST',headers:{Prefer:'resolution=merge-duplicates'},body:JSON.stringify({q,roll:me,choice:j})});mine=j}catch(e){$('msg').textContent='জমা হয়নি, উত্তর দেখানো হয়ে গেছে বা নেট সমস্যা। আবার চাপবেন।'}busy=false;render()}
+let lastQ=-1;async function tick(){if(!me)return;try{const s=await getState();if(s.q!==lastQ){mine=null;lastQ=s.q}S=s;const a=await api('answers?select=choice&q=eq.'+s.q+'&roll=eq.'+me);mine=a.length?a[0].choice:null;render()}catch(e){$('msg').textContent='সংযোগে সমস্যা, চেষ্টা চলছে…'}}
+setInterval(tick,1500);names();show();
+</script></body></html>
